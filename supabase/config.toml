@@ -1,0 +1,4 @@
+project_id = "macjohnzonholidaytravels"
+
+[functions.search-holidays]
+verify_jwt = false
