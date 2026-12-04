@@ -1,0 +1,28 @@
+name: Macjohnzon quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: browser-actions/setup-chrome@v1
+      - name: Install Selenium
+        run: python -m pip install --upgrade pip selenium
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Serve the site
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/macjohnzon-http.log 2>&1 &
+          echo $! > /tmp/macjohnzon-http.pid
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break || sleep 1; done
+      - name: Run Selenium browser tests
+        run: python -m unittest discover -s tests -v
