@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b3a"><meta name="description" content="Discover your next getaway with Macjohnzon Holiday Travels. Explore destinations, compare stays and plan your holiday.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>Macjohnzon Holiday Travels | Make time for somewhere wonderful</title>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Macjohnzon Holiday Travels home"><span class="brand-mark">M</span><span>macjohnzon <small>HOLIDAY TRAVELS</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav"><a href="#discover">Discover</a><a href="#destinations">Destinations</a><a href="#why-us">Why travel with us</a><a href="#help">Help</a></nav>
+  <div class="header-actions"><button class="text-button" id="savedOpen">Saved <span id="savedCount">0</span></button><button class="button button-dark" id="accountOpen">Sign in</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-copy"><span class="eyebrow light">YOUR NEXT CHAPTER STARTS HERE</span><h1>Make time for<br><em>somewhere wonderful.</em></h1><p>Thoughtful getaways, handpicked stays and memorable journeys. Let's find the trip that feels like yours.</p><div class="hero-trust"><span>✦ Personal travel support</span><span>✦ Carefully selected stays</span><span>✦ Flexible trip options</span></div></div>
+    <div class="search-panel" id="discover">
+      <div class="search-heading"><div><span class="eyebrow">LET'S PLAN YOUR ESCAPE</span><h2>Where would you like to go?</h2></div><span class="search-step">01 / SEARCH</span></div>
+      <form id="holidaySearch">
+        <label class="field destination-field"><span>Destination</span><input id="destination" name="destination" placeholder="Where do you want to go?" autocomplete="off"></label>
+        <label class="field"><span>Departing from</span><select id="origin" name="origin"><option value="">Choose departure city</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Accra</option><option>London</option></select></label>
+        <label class="field"><span>Departure date</span><input id="departure" name="departure" type="date"></label>
+        <label class="field"><span>Duration</span><select id="duration"><option value="">Any duration</option><option value="3-5">3–5 nights</option><option value="6-8">6–8 nights</option><option value="9-12">9–12 nights</option><option value="13+">13+ nights</option></select></label>
+        <label class="field"><span>Travellers</span><select id="travellers"><option value="2">2 adults</option><option value="1">1 adult</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="family">Family (2 adults + children)</option></select></label>
+        <button class="button button-gold search-button" type="submit">Find my holiday <span>→</span></button>
+      </form>
+      <div class="search-foot"><span>Not sure where to go?</span><button class="link-button" id="inspireButton">Inspire me <span>↗</span></button><span class="sample-note">Preview inventory is illustrative, not live availability.</span></div>
+    </div>
+  </section>
+
+  <section class="section destination-section" id="destinations">
+    <div class="section-top"><div><span class="eyebrow">A WORLD OF POSSIBILITIES</span><h2>Find your kind of <em>escape.</em></h2></div><a href="#results" class="arrow-link">Explore all stays <span>↗</span></a></div>
+    <div class="destination-grid">
+      <button class="destination-card dest-large" data-destination="Dubai"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85" alt="Dubai skyline"><span><small>DESERT CITY & BEACH</small><strong>Dubai</strong><i>Explore the extraordinary ↗</i></span></button>
+      <button class="destination-card" data-destination="Maldives"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85" alt="Tropical island resort"><span><small>ISLAND TIME</small><strong>Maldives</strong><i>Find your blue ↗</i></span></button>
+      <button class="destination-card" data-destination="Cape Town"><img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=85" alt="Cape Town coastline"><span><small>COASTAL ADVENTURE</small><strong>Cape Town</strong><i>See the city ↗</i></span></button>
+      <button class="destination-card" data-destination="Paris"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85" alt="Paris skyline"><span><small>THE CITY BREAK</small><strong>Paris</strong><i>Fall for Paris ↗</i></span></button>
+    </div>
+  </section>
+
+  <section class="section stays-section" id="results">
+    <div class="section-top"><div><span class="eyebrow">THE GOOD PLACES</span><h2>Stays worth <em>looking forward to.</em></h2><p class="muted" id="resultsIntro">A few ideas to get your plans moving.</p></div><div class="result-tools"><label class="sort-label">Sort <select id="sortResults"><option value="featured">Featured</option><option value="price">Price: low to high</option><option value="rating">Guest rating</option></select></label></div></div>
+    <div class="results-grid" id="resultsGrid" aria-live="polite"></div>
+    <p class="sample-disclaimer">Sample properties and prices are demonstration content only. Live supplier inventory, rates and availability are not connected yet.</p>
+  </section>
+
+  <section class="promise-section" id="why-us"><div class="promise-image"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=85" alt="Mountain lake and travel landscape"></div><div class="promise-copy"><span class="eyebrow light">TRAVEL, MADE MORE PERSONAL</span><h2>Good journeys begin with <em>good people.</em></h2><p>From the first idea to the journey home, we're building a simpler way to discover stays, compare options and get the help you need.</p><div class="promise-points"><div><b>01</b><span><strong>Choices with clarity</strong><small>See what's included and what costs extra.</small></span></div><div><b>02</b><span><strong>Support that stays close</strong><small>Reach our team when you need a hand.</small></span></div><div><b>03</b><span><strong>Your trip, in one place</strong><small>Keep plans, bookings and documents together.</small></span></div></div></div></section>
+  <section class="newsletter section" id="help"><div><span class="eyebrow">A LITTLE INSPIRATION, NOW AND THEN</span><h2>Good trips start with <em>a good idea.</em></h2><p>Get destination inspiration and travel updates from Macjohnzon.</p></div><form id="newsletterForm"><label class="field"><span>Email address</span><input type="email" placeholder="you@example.com" required></label><button class="button button-dark" type="submit">Keep me inspired →</button><small id="newsletterMessage">Demo form: subscription is not connected yet.</small></form></section>
+</main>
+<footer><a class="brand brand-footer" href="#"><span class="brand-mark">M</span><span>macjohnzon <small>HOLIDAY TRAVELS</small></span></a><p>Make time for somewhere wonderful.</p><div><a href="#discover">Find a holiday</a><a href="#help">Contact and support</a><a href="#why-us">About us</a></div><small>© <span id="year"></span> Macjohnzon Holiday Travels. All rights reserved.</small></footer>
+<dialog id="accountDialog"><button class="dialog-close" data-close aria-label="Close">×</button><span class="eyebrow">YOUR TRAVEL SPACE</span><h2>Welcome back.</h2><p>Customer accounts will be connected when the secure backend is configured.</p><form id="demoAccount"><label class="field"><span>Email address</span><input type="email" required placeholder="you@example.com"></label><label class="field"><span>Password</span><input type="password" required placeholder="Enter password"></label><button class="button button-dark" type="submit">Continue</button></form><small class="sample-disclaimer">Sign-in is a non-functional preview at this stage.</small></dialog>
+<dialog id="savedDialog"><button class="dialog-close" data-close aria-label="Close">×</button><span class="eyebrow">YOUR SHORTLIST</span><h2>Saved for later.</h2><div id="savedList" class="saved-list"></div><p class="muted">Shortlists are currently stored in this browser only.</p></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
