@@ -35,6 +35,7 @@ class MacjohnzonHomepageTests(unittest.TestCase):
 
     def test_save_stay_updates_shortlist_count(self):
         save = self.driver.find_element(By.CSS_SELECTOR, ".save-stay")
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", save)
         save.click()
         count = self.driver.find_element(By.ID, "savedCount").text
         self.assertGreaterEqual(int(count), 1)
