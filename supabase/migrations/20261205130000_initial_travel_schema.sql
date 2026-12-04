@@ -195,7 +195,7 @@ create table if not exists public.admin_audit_logs (
 create or replace function public.has_staff_role()
 returns boolean language sql stable security definer set search_path = public
 as $$
-  select exists (
+  select auth.uid() is not null and exists (
     select 1 from public.user_roles
     where user_id = auth.uid() and role in ('travel_agent','admin','super_admin')
   );
@@ -204,7 +204,7 @@ $$;
 create or replace function public.is_admin()
 returns boolean language sql stable security definer set search_path = public
 as $$
-  select exists (
+  select auth.uid() is not null and exists (
     select 1 from public.user_roles
     where user_id = auth.uid() and role in ('admin','super_admin')
   );
@@ -224,6 +224,7 @@ $$;
 drop trigger if exists on_auth_user_created_macjohnzon on auth.users;
 create trigger on_auth_user_created_macjohnzon
 after insert on auth.users for each row execute procedure public.handle_new_auth_user();
+revoke all on function public.handle_new_auth_user() from public, anon, authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.user_roles enable row level security;
@@ -248,9 +249,9 @@ create policy "destinations public published" on public.destinations for select 
 create policy "destinations staff manage" on public.destinations for all using (public.has_staff_role()) with check (public.has_staff_role());
 create policy "hotels public published" on public.hotels for select using ((published and exists(select 1 from public.destinations d where d.id = destination_id and d.published)) or public.has_staff_role());
 create policy "hotels staff manage" on public.hotels for all using (public.has_staff_role()) with check (public.has_staff_role());
-create policy "hotel images published or staff" on public.hotel_images for select using (exists(select 1 from public.hotels h where h.id = hotel_id and h.published) or public.has_staff_role());
+create policy "hotel images published or staff" on public.hotel_images for select using (exists(select 1 from public.hotels h join public.destinations d on d.id = h.destination_id where h.id = hotel_id and h.published and d.published) or public.has_staff_role());
 create policy "hotel images staff manage" on public.hotel_images for all using (public.has_staff_role()) with check (public.has_staff_role());
-create policy "offers public published" on public.package_offers for select using ((status = 'published' and (valid_until is null or valid_until > now()) and exists(select 1 from public.hotels h where h.id = hotel_id and h.published)) or public.has_staff_role());
+create policy "offers public published" on public.package_offers for select using ((status = 'published' and (valid_until is null or valid_until > now()) and exists(select 1 from public.hotels h join public.destinations d on d.id = h.destination_id where h.id = hotel_id and h.published and d.published)) or public.has_staff_role());
 create policy "offers staff manage" on public.package_offers for all using (public.has_staff_role()) with check (public.has_staff_role());
 create policy "shortlists owner manage" on public.shortlists for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "shortlist items owner manage" on public.shortlist_items for all using (exists(select 1 from public.shortlists s where s.id = shortlist_id and s.user_id = auth.uid())) with check (exists(select 1 from public.shortlists s where s.id = shortlist_id and s.user_id = auth.uid()));
